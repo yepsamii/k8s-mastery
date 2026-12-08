@@ -1,0 +1,26 @@
+# Naive: no volume, data is lost when the pod restarts. Storage class fixes this.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: postgres
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: postgres }
+  template:
+    metadata:
+      labels: { app: postgres }
+    spec:
+      containers:
+        - name: postgres
+          image: postgres:16-alpine
+          ports:
+            - containerPort: 5432
+          env:
+            - { name: POSTGRES_USER, value: todo }
+            - { name: POSTGRES_PASSWORD, value: todo-pass }
+            - { name: POSTGRES_DB, value: todo }
+          readinessProbe:
+            exec:
+              command: ["pg_isready", "-U", "todo", "-d", "todo"]
+            periodSeconds: 5
