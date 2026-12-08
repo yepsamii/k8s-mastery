@@ -12,7 +12,7 @@ spec:
     spec:
       containers:
         - name: backend
-          image: todo-backend:0.1.0
+          image: yepsamii/todo-backend:0.1.0
           ports:
             - containerPort: 3000
           env:

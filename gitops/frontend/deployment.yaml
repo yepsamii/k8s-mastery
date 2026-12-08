@@ -12,7 +12,7 @@ spec:
     spec:
       containers:
         - name: frontend
-          image: todo-frontend:0.1.0
+          image: yepsamii/todo-frontend:0.1.0
           ports:
             - containerPort: 8080
           readinessProbe:
