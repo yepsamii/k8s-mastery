@@ -1,9 +1,10 @@
 # Naive: no volume, data is lost when the pod restarts. Storage class fixes this.
 apiVersion: apps/v1
-kind: Deployment
+kind: StatefulSet
 metadata:
   name: postgres
 spec:
+  serviceName: postgres
   replicas: 1
   selector:
     matchLabels: { app: postgres }
